@@ -4,7 +4,7 @@ import { TeamDeck } from "@/components/acm/TeamDeck";
 import { Magnetic } from "@/components/acm/Magnetic";
 import { EventsTimeline } from "@/components/acm/EventsTimeline";
 import { latestBlogs } from "@/components/acm/blogsData";
-import { ArrowUpRight, Mail, Github, Linkedin, Twitter, ExternalLink, Code, Database, Smartphone, Shield, BookOpen, MapPin, ChevronRight } from "lucide-react";
+import { ArrowUpRight, Mail, Github, Linkedin, Instagram, Twitter, ExternalLink, Code, Database, Smartphone, Shield, BookOpen, MapPin, ChevronRight } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AwardModal } from "@/components/acm/AwardModal";
@@ -29,7 +29,7 @@ const domains = [
   { name: "Cybersec", icon: <Shield size={32} />, color: "#10B981", desc: "Ethical Hacking and Security Audit" },
 ];
 
-const TICKER = ["INNOVATE", "RESEARCH", "EXCEL", "COLLABORATE", "BUILD", "ACM KARE", "LEAD"];
+const TICKER = ["INNOVATE", "RESEARCH", "EXCEL", "COLLABORATE", "BUILD", "KARE ACM", "LEAD"];
 
 // ── Cursor Glow ──
 const CursorGlow = () => {
@@ -155,7 +155,7 @@ const FloatingLogo = () => {
         src="/assets/images/logo/acm_logo.png" 
         className="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(0,191,255,0.6)] group-hover:drop-shadow-[0_0_25px_rgba(0,191,255,0.9)] transition-all duration-500" 
         style={{ transform: "translateZ(40px)" }} 
-        alt="ACM KARE Logo"
+        alt="KARE ACM Logo"
       />
     </motion.div>
   );
@@ -342,7 +342,7 @@ export default function Index() {
                 </div>
               </Reveal>
 
-              <StaggerText text="ACM KARE" className="text-5xl md:text-7xl lg:text-[7.5rem] font-black tracking-tighter leading-[0.9] mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40 drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]" />
+              <StaggerText text="KARE ACM" className="text-5xl md:text-7xl lg:text-[7.5rem] font-black tracking-tighter leading-[0.9] mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40 drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]" />
               
               <span className="block text-sm md:text-lg tracking-[0.3em] text-cyan-400/80 uppercase font-mono mb-8">
                 Student Chapter
@@ -413,10 +413,10 @@ export default function Index() {
                   <div>
                     <span className="font-mono text-cyan-400 text-[10px] font-bold tracking-[0.4em] uppercase mb-4 block">Chapter 01</span>
                     <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter text-white">
-                      About <span className="relative inline-block text-white font-black acm-diamond-glow ml-2"><span className="absolute inset-0 text-transparent acm-diamond-outline pointer-events-none">ACM KARE</span><span className="relative z-10 text-white">ACM KARE</span></span>
+                      About <span className="relative inline-block text-white font-black acm-diamond-glow ml-2"><span className="absolute inset-0 text-transparent acm-diamond-outline pointer-events-none">KARE ACM</span><span className="relative z-10 text-white">KARE ACM</span></span>
                     </h2>
                     <p className="text-slate-400 text-base md:text-lg leading-relaxed">
-                      At ACM KARE, we're more than just a student chapter—we're a community of innovators, problem solvers, and tech enthusiasts united by a passion for learning and collaboration.
+                      At KARE ACM, we're more than just a student chapter—we're a community of innovators, problem solvers, and tech enthusiasts united by a passion for learning and collaboration.
                     </p>
                   </div>
 
@@ -434,7 +434,7 @@ export default function Index() {
                       Our Goals
                     </h3>
                     <p className="text-slate-400 text-sm md:text-base leading-relaxed mb-4 relative z-10">
-                      At ACM KARE, our goals are rooted in a deep commitment to empowering students through technology, creativity, and collaboration. We strive to build a thriving ecosystem where learners become leaders, and ideas evolve into impactful solutions.
+                      At KARE ACM, our goals are rooted in a deep commitment to empowering students through technology, creativity, and collaboration. We strive to build a thriving ecosystem where learners become leaders, and ideas evolve into impactful solutions.
                     </p>
                     <p className="text-slate-400 text-sm md:text-base leading-relaxed relative z-10">
                       Our primary goal is to bridge the gap between academic learning and industry expectations. Through hands-on workshops, technical events, and mentorship programs, we aim to equip students with practical skills that go beyond the classroom—preparing them for real-world challenges in software development, hardware design, UI/UX, quantum computing, and more.
@@ -592,10 +592,10 @@ export default function Index() {
                     <p className="text-slate-400 mb-12">Have a question or want to collaborate? We're always looking for innovative minds to join our community.</p>
                     
                     <div className="space-y-6">
-                      <div className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors">
+                      <a href="mailto:kareacm@klu.ac.in" className="flex items-center gap-4 text-slate-300 hover:text-cyan-400 transition-colors">
                         <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10"><Mail size={18} /></div>
-                        <span className="font-mono text-sm">acm@klu.ac.in</span>
-                      </div>
+                        <span className="font-mono text-sm">kareacm@klu.ac.in</span>
+                      </a>
                       <div className="flex items-center gap-4 text-slate-300 hover:text-white transition-colors">
                         <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10"><MapPin size={18} /></div>
                         <span className="font-mono text-sm">Kalasalingam Academy of Research and Education</span>
@@ -603,9 +603,9 @@ export default function Index() {
                     </div>
 
                     <div className="flex gap-4 mt-12">
-                      <Magnetic><a href="#" className="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-500 transition-all"><Linkedin size={18} /></a></Magnetic>
-                      <Magnetic><a href="#" className="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-500 transition-all"><Github size={18} /></a></Magnetic>
-                      <Magnetic><a href="#" className="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-500 transition-all"><Twitter size={18} /></a></Magnetic>
+                      <Magnetic><a href="https://www.linkedin.com/company/acmkare/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-500 transition-all" title="LinkedIn"><Linkedin size={18} /></a></Magnetic>
+                      <Magnetic><a href="https://github.com/KAREACM" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-500 transition-all" title="GitHub"><Github size={18} /></a></Magnetic>
+                      <Magnetic><a href="https://www.instagram.com/acm_kare" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-slate-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-500 transition-all" title="Instagram"><Instagram size={18} /></a></Magnetic>
                     </div>
                   </div>
                   

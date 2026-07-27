@@ -2,10 +2,10 @@
   <img src="public/assets/images/logo/acm_logo.png" alt="ACM Logo" width="120" />
 </p>
 
-<h1 align="center">ACM KARE Student Chapter Website</h1>
+<h1 align="center">KARE ACM Student Chapter Website</h1>
 
 <p align="center">
-  Welcome to the official repository of the <b>ACM KARE Student Chapter</b> website (Kalasalingam Academy of Research and Education). This platform highlights our technical events, research blogs, team achievements, and our vibrant developer community.
+  Welcome to the official repository of the <b>KARE ACM Student Chapter</b> website (Kalasalingam Academy of Research and Education). This platform highlights our technical events, research blogs, team achievements, and our vibrant developer community.
 </p>
 
 ---

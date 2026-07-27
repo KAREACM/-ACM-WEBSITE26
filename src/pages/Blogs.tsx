@@ -85,7 +85,7 @@ export default function Blogs() {
                 transition={{ delay: 0.2 }}
                 className="text-slate-400 max-w-2xl mx-auto text-lg"
               >
-                Explore our thoughts on the latest technologies, innovations, and computing trends written by the ACM community.
+                Explore our thoughts on the latest technologies, innovations, and computing trends written by the KARE ACM community.
               </motion.p>
             </div>
 
