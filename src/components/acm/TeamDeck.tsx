@@ -206,11 +206,11 @@ const facultyCoordinators = [
     id: 'fc-krithiga',
     name: 'Mrs. N. Krithiga',
     role: 'Assistant Professor',
-    image: '/assets/images/faculty/mrs_n_krithiga.jpg',
+    image: '/assets/images/faculty/mrs_n_krithiga.jpeg',
     specializations: ['Software Engineering', 'Machine Learning', 'Big Data Analytics', 'Cloud Computing'],
     bio: "Mrs. N. Krithiga is an Assistant Professor in the School of Computing at Kalasalingam Academy of Research and Education. She joined KARE in March 2022. Dedicated to academic excellence, software engineering education, machine learning research, and student project mentorship.",
     stats: { experience: '4+ Years' },
-    linkedin: '#',
+    linkedin: 'https://www.linkedin.com/in/kirthiga-n-a328a9142/',
     email: 'n.krithiga@klu.ac.in',
   },
   {
@@ -265,11 +265,11 @@ const facultyCoordinators = [
     id: 'fc-lavanya',
     name: 'Mrs. Lavanya',
     role: 'Assistant Professor',
-    image: '/assets/images/faculty/mrs_lavanya.jpg',
+    image: '/assets/images/faculty/mrs_lavanya.jpeg',
     specializations: ['Database Management', 'Cloud Computing', 'Web Technologies', 'Software Design'],
     bio: "Mrs. Lavanya is an Assistant Professor in the School of Computing at Kalasalingam Academy of Research and Education. Dedicated educator committed to computer science instruction, student project mentorship, and contributing to the academic development of the department.",
     stats: { experience: '3+ Years' },
-    linkedin: '#',
+    linkedin: 'https://www.linkedin.com/in/lavanyabalakrishnan-b-12736574/',
     email: 'lavanya@klu.ac.in',
   }
 ];
