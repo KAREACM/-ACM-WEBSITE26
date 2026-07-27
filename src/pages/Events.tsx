@@ -3,12 +3,11 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useSc
 import { Nav } from '@/components/acm/Nav';
 import { Footer } from '@/components/acm/Footer';
 import { allEvents, ACMEvent, getAvailableYears, groupEventsByYear, YearGroup } from '@/components/acm/eventsData';
-import { Calendar, MapPin, X, Globe, Building, Users, Search, Layers, Grid, Sparkles, ArrowUpRight, History } from 'lucide-react';
+import { Calendar, MapPin, X, Globe, Building, Users, Search, Sparkles, ArrowUpRight, History } from 'lucide-react';
 import { LogoPreloader } from '@/components/acm/LogoPreloader';
 
 type Tab = 'upcoming' | 'ongoing' | 'past';
 type EventType = 'All' | 'hackathon' | 'seminar' | 'workshop' | 'talk' | 'other';
-type ViewMode = 'timeline' | 'grid';
 
 const TYPE_COLORS: Record<string, string> = {
   hackathon: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
@@ -29,11 +28,10 @@ const CursorGlow = () => {
   return <div className="cursor-glow mix-blend-screen pointer-events-none" style={{ left: pos.x, top: pos.y }} />;
 };
 
-// ── Professional Mesh Gradient Background ──
+// ── Professional Mesh Gradient Background (cyan-only ambient glows) ──
 const MeshGradientBackground = React.memo(() => {
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* SVG Grain Texture */}
       <svg className="fixed inset-0 w-full h-full opacity-[0.035] mix-blend-overlay pointer-events-none z-[2]">
         <filter id="noise">
           <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
@@ -42,43 +40,29 @@ const MeshGradientBackground = React.memo(() => {
         <rect width="100%" height="100%" filter="url(#noise)" />
       </svg>
 
-      {/* Blurred mesh container */}
       <div className="absolute inset-0" style={{ filter: 'blur(100px)' }}>
         <motion.div
-          animate={{
-            x: ['-5%', '15%', '-10%', '-5%'],
-            y: ['-10%', '10%', '5%', '-10%'],
-            scale: [1, 1.15, 0.95, 1],
-          }}
+          animate={{ x: ['-5%', '15%', '-10%', '-5%'], y: ['-10%', '10%', '5%', '-10%'], scale: [1, 1.15, 0.95, 1] }}
           transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-[5%] left-[10%] w-[45vw] h-[45vw] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.20) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%)' }}
         />
         <motion.div
-          animate={{
-            x: ['5%', '-20%', '10%', '5%'],
-            y: ['10%', '-5%', '15%', '10%'],
-            scale: [1, 1.1, 1.2, 1],
-          }}
+          animate={{ x: ['5%', '-20%', '10%', '5%'], y: ['10%', '-5%', '15%', '10%'], scale: [1, 1.1, 1.2, 1] }}
           transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
           className="absolute bottom-[5%] right-[5%] w-[55vw] h-[55vw] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.10) 0%, transparent 70%)' }}
         />
         <motion.div
-          animate={{
-            x: ['0%', '10%', '-15%', '0%'],
-            y: ['0%', '-15%', '10%', '0%'],
-            scale: [0.9, 1.1, 1, 0.9],
-          }}
+          animate={{ x: ['0%', '10%', '-15%', '0%'], y: ['0%', '-15%', '10%', '0%'], scale: [0.9, 1.1, 1, 0.9] }}
           transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 7 }}
           className="absolute top-[35%] left-[30%] w-[35vw] h-[35vw] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%)' }}
         />
       </div>
 
-      {/* Grid lines */}
       <div
-        className="absolute inset-0 opacity-[0.06] z-[1]"
+        className="absolute inset-0 opacity-[0.04] z-[1]"
         style={{
           backgroundImage: 'linear-gradient(rgba(6,182,212,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.3) 1px, transparent 1px)',
           backgroundSize: '50px 50px',
@@ -90,32 +74,28 @@ const MeshGradientBackground = React.memo(() => {
   );
 });
 
-// ── 3D Hologram Event Card Component ──
+// ── 3D Hologram Event Card ──
 const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: ACMEvent; index: number; onClick: () => void }>(({ event, index, onClick }, ref) => {
   const localRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-
   const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
   const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
-
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['8deg', '-8deg']);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-8deg', '8deg']);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
     const rect = localRef.current?.getBoundingClientRect();
     if (rect) {
-      const xPct = (e.clientX - rect.left) / rect.width - 0.5;
-      const yPct = (e.clientY - rect.top) / rect.height - 0.5;
-      x.set(xPct);
-      y.set(yPct);
+      x.set((e.clientX - rect.left) / rect.width - 0.5);
+      y.set((e.clientY - rect.top) / rect.height - 0.5);
     }
   };
 
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const handleMouseLeave = () => { x.set(0); y.set(0); };
+
+  // Format date display without comma bug
+  const dateDisplay = event.date ? `${event.date}, ${event.year}` : `${event.year}`;
 
   return (
     <motion.div
@@ -125,7 +105,7 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       exit={{ opacity: 0, scale: 0.94, y: -20 }}
-      transition={{ duration: 0.45, delay: (index % 6) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.45, delay: (index % 6) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       key={event.title + (event.startDate || event.date)}
     >
       <motion.div
@@ -136,10 +116,8 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className="relative cursor-pointer group h-full"
       >
-        <div 
-          className="h-full rounded-[24px] overflow-hidden bg-white/[0.02] border border-white/10 backdrop-blur-sm flex flex-col transition-all duration-500 group-hover:bg-white/[0.04] group-hover:border-cyan-500/40 group-hover:shadow-[0_0_35px_rgba(6,182,212,0.18)]"
-        >
-          {/* Image Container */}
+        <div className="h-full rounded-[2rem] overflow-hidden bg-white/[0.03] border border-white/10 backdrop-blur-sm flex flex-col transition-all duration-500 group-hover:bg-white/[0.06] group-hover:border-cyan-500/40 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]">
+          {/* Image */}
           <div className="relative h-52 w-full overflow-hidden shrink-0 bg-[#030712]">
             <img
               src={event.images?.[0] || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80'}
@@ -148,7 +126,7 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
               decoding="async"
               className="w-full h-full object-cover opacity-70 grayscale-[30%] group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/30 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/30 to-transparent" />
 
             {/* Type badge */}
             <div className="absolute top-4 left-4 z-10">
@@ -156,7 +134,7 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
                 {event.type}
               </span>
             </div>
-            
+
             {/* Mode + Price */}
             <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5">
               <span className={`px-2 py-1.5 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono font-bold tracking-widest uppercase flex items-center gap-1.5 ${event.mode === 'online' ? 'text-blue-400' : 'text-amber-400'}`}>
@@ -167,13 +145,6 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
                 {event.price}
               </span>
             </div>
-
-            {/* Year Stamp Ribbon */}
-            <div className="absolute bottom-3 right-4 z-10">
-              <span className="bg-cyan-500/10 border border-cyan-500/30 backdrop-blur-md text-cyan-300 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold">
-                {event.year}
-              </span>
-            </div>
           </div>
 
           {/* Content */}
@@ -181,12 +152,12 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-cyan-400 mb-3 uppercase tracking-widest font-bold">
               <div className="flex items-center gap-1.5">
                 <Calendar size={12} className="text-cyan-500" />
-                <span>{event.date ? `${event.date}, ${event.year}` : `${event.year}`}</span>
+                <span>{dateDisplay}</span>
               </div>
               {event.maxCapacity && (
                 <>
                   <span className="text-white/20">•</span>
-                  <div className="flex items-center gap-1 text-purple-400">
+                  <div className="flex items-center gap-1 text-cyan-400">
                     <Users size={12} />
                     <span>{event.maxCapacity} Seats</span>
                   </div>
@@ -194,7 +165,7 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
               )}
             </div>
 
-            <h3 className="text-lg md:text-xl font-bold mb-3 text-white leading-snug line-clamp-2 tracking-tight group-hover:text-cyan-300 transition-colors duration-300">
+            <h3 className="text-lg md:text-xl font-bold mb-3 text-white leading-snug line-clamp-2 tracking-tight group-hover:text-cyan-400 transition-colors duration-300">
               {event.title}
             </h3>
 
@@ -213,7 +184,7 @@ const EventHologramCard = React.memo(React.forwardRef<HTMLDivElement, { event: A
         </div>
 
         {/* Hover Glow */}
-        <div className="absolute inset-0 bg-cyan-500/15 rounded-[24px] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-cyan-500/10 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none" />
       </motion.div>
     </motion.div>
   );
@@ -224,7 +195,6 @@ export default function Events() {
   const [activeType, setActiveType] = useState<EventType>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedYear, setSelectedYear] = useState<'All' | number>('All');
-  const [viewMode, setViewMode] = useState<ViewMode>('timeline');
   const [activeScrollYear, setActiveScrollYear] = useState<number | null>(null);
 
   const [selectedEvent, setSelectedEvent] = useState<ACMEvent | null>(null);
@@ -233,87 +203,70 @@ export default function Events() {
 
   const timelineContainerRef = useRef<HTMLDivElement>(null);
 
-  // Scroll Progress for Glowing Laser Spine
+  // Scroll Progress for Laser Spine
   const { scrollYProgress } = useScroll({
     target: timelineContainerRef,
     offset: ["start 30%", "end 80%"]
   });
   const laserScaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
-  // Reset tab scroll
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeTab]);
 
-  // Derived event status counts
+  // Event counts
   const counts = useMemo(() => ({
     upcoming: allEvents.filter(e => e.status === 'upcoming').length,
     ongoing: allEvents.filter(e => e.status === 'ongoing').length,
     past: allEvents.filter(e => e.status === 'past').length,
   }), []);
 
-  // Filtered past events
+  // Past events + years
   const pastEvents = useMemo(() => allEvents.filter(e => e.status === 'past'), []);
   const availableYears = useMemo(() => getAvailableYears(pastEvents), [pastEvents]);
-
-  // Event counts by year
   const yearCounts = useMemo(() => {
     const map: Record<number, number> = {};
-    pastEvents.forEach(e => {
-      map[e.year] = (map[e.year] || 0) + 1;
-    });
+    pastEvents.forEach(e => { map[e.year] = (map[e.year] || 0) + 1; });
     return map;
   }, [pastEvents]);
 
-  // Filtered events overall
+  // Filtered events
   const filteredEvents = useMemo(() => {
     return allEvents.filter(e => {
-      // 1. Tab check
       if (e.status !== activeTab) return false;
-
-      // 2. Type check
       if (activeType !== 'All' && e.type !== activeType) return false;
-
-      // 3. Search query check
       if (searchQuery.trim() !== '') {
         const q = searchQuery.toLowerCase().trim();
-        const matchTitle = e.title.toLowerCase().includes(q);
-        const matchDesc = e.desc.toLowerCase().includes(q);
-        const matchVenue = (e.venue || '').toLowerCase().includes(q);
-        const matchTags = e.tags?.some(t => t.toLowerCase().includes(q));
-        const matchYear = e.year.toString().includes(q);
-        if (!matchTitle && !matchDesc && !matchVenue && !matchTags && !matchYear) return false;
+        const match = e.title.toLowerCase().includes(q)
+          || e.desc.toLowerCase().includes(q)
+          || (e.venue || '').toLowerCase().includes(q)
+          || e.tags?.some(t => t.toLowerCase().includes(q))
+          || e.year.toString().includes(q);
+        if (!match) return false;
       }
-
-      // 4. Year check (for Past events in Grid Mode)
-      if (activeTab === 'past' && selectedYear !== 'All' && viewMode === 'grid') {
-        if (e.year !== selectedYear) return false;
-      }
-
       return true;
     }).sort((a, b) => {
       const t1 = a.startDate ? new Date(a.startDate).getTime() : 0;
       const t2 = b.startDate ? new Date(b.startDate).getTime() : 0;
       return activeTab === 'past' ? t2 - t1 : t1 - t2;
     });
-  }, [activeTab, activeType, searchQuery, selectedYear, viewMode]);
+  }, [activeTab, activeType, searchQuery]);
 
-  // Grouped Past Events (for Timeline Mode)
+  // Grouped Past Events (Timeline)
   const groupedPastEvents: YearGroup[] = useMemo(() => {
     if (activeTab !== 'past') return [];
     const groups = groupEventsByYear(filteredEvents);
-    if (selectedYear !== 'All' && viewMode === 'timeline') {
+    if (selectedYear !== 'All') {
       return groups.filter(g => g.year === selectedYear);
     }
     return groups;
-  }, [activeTab, filteredEvents, selectedYear, viewMode]);
+  }, [activeTab, filteredEvents, selectedYear]);
 
-  // Scroll Spy for Year Sections
+  // Scroll Spy
   useEffect(() => {
-    if (activeTab !== 'past' || viewMode !== 'timeline') return;
-
+    if (activeTab !== 'past') return;
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY + 220;
       for (const year of availableYears) {
         const section = document.getElementById(`year-section-${year}`);
         if (section) {
@@ -326,26 +279,23 @@ export default function Events() {
         }
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [activeTab, viewMode, availableYears]);
+  }, [activeTab, availableYears]);
 
-  // Smooth Scroll to Year Section
+  // Smooth Scroll to Year
   const scrollToYearSection = (year: number | 'All') => {
     setSelectedYear(year);
     if (year === 'All') {
       const topEl = document.getElementById('past-events-start');
       if (topEl) {
-        const targetPos = topEl.getBoundingClientRect().top + window.scrollY - 160;
-        window.scrollTo({ top: Math.max(0, targetPos), behavior: 'smooth' });
+        window.scrollTo({ top: topEl.getBoundingClientRect().top + window.scrollY - 160, behavior: 'smooth' });
       }
     } else {
       const el = document.getElementById(`year-section-${year}`);
       if (el) {
-        const targetPos = el.getBoundingClientRect().top + window.scrollY - 160;
-        window.scrollTo({ top: Math.max(0, targetPos), behavior: 'smooth' });
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 160, behavior: 'smooth' });
       }
     }
   };
@@ -381,19 +331,19 @@ export default function Events() {
 
           <main className="flex-grow pt-32 pb-28 container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
 
-            {/* Header Title Section */}
+            {/* ── Header ── */}
             <div className="mb-12">
               <div className="flex items-center gap-2 text-cyan-400 font-mono text-[10px] font-bold tracking-[0.4em] uppercase mb-4">
-                <Sparkles size={14} className="animate-pulse text-cyan-400" />
-                <span>KARE ACM Chapter</span>
+                <Sparkles size={14} className="animate-pulse" />
+                <span>Discover</span>
               </div>
               <h1 className="text-4xl sm:text-6xl font-black tracking-tighter text-white mb-6">
                 Explore Events
               </h1>
 
-              {/* Main Status Tab Bar */}
+              {/* Tab Bar + Search */}
               <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-                <div className="inline-flex p-1.5 bg-[#0a0a0c]/80 border border-white/10 rounded-full backdrop-blur-md shadow-2xl">
+                <div className="inline-flex p-1.5 bg-black/40 border border-white/10 rounded-full backdrop-blur-xl shadow-2xl">
                   {(['upcoming', 'ongoing', 'past'] as Tab[]).map((tab) => (
                     <button
                       key={tab}
@@ -403,22 +353,22 @@ export default function Events() {
                       {activeTab === tab && (
                         <motion.div
                           layoutId="activeStatusTab"
-                          className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 via-cyan-500/30 to-purple-500/20 border border-cyan-400/40 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.2)]"
+                          className="absolute inset-0 bg-white/10 border border-white/20 rounded-full shadow-[0_0_15px_rgba(255,255,255,0.05)]"
                           transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                         />
                       )}
                       <span className="relative z-10 flex items-center gap-1.5">
-                        {tab === 'past' && <History size={13} className="text-cyan-400" />}
+                        {tab === 'past' && <History size={13} />}
                         {tab}
                       </span>
-                      <span className={`relative z-10 px-2 py-0.5 rounded-full text-[10px] font-mono transition-colors duration-300 ${activeTab === tab ? 'bg-cyan-400/20 text-cyan-300 border border-cyan-400/30' : 'bg-white/5 text-slate-500'}`}>
+                      <span className={`relative z-10 px-2 py-0.5 rounded-full text-[10px] font-mono transition-colors duration-300 ${activeTab === tab ? 'bg-white/20 text-white' : 'bg-white/5 text-slate-500'}`}>
                         {counts[tab]}
                       </span>
                     </button>
                   ))}
                 </div>
 
-                {/* Search Input Bar */}
+                {/* Search Bar */}
                 <div className="relative w-full sm:w-72">
                   <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none" />
                   <input
@@ -426,13 +376,10 @@ export default function Events() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search events, tags, venue..."
-                    className="w-full pl-10 pr-9 py-2.5 bg-[#0a0a0c]/80 border border-white/10 focus:border-cyan-500/50 rounded-full text-xs text-white placeholder:text-slate-500 focus:outline-none backdrop-blur-md transition-all shadow-inner"
+                    className="w-full pl-10 pr-9 py-2.5 bg-black/40 border border-white/10 focus:border-cyan-500/50 rounded-full text-xs text-white placeholder:text-slate-500 focus:outline-none backdrop-blur-xl transition-all shadow-inner"
                   />
                   {searchQuery && (
-                    <button
-                      onClick={() => setSearchQuery('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                    >
+                    <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
                       <X size={14} />
                     </button>
                   )}
@@ -446,7 +393,7 @@ export default function Events() {
                   let colorText = 'text-cyan-400';
                   let colorBg = 'bg-cyan-400';
                   let borderClass = 'border-cyan-500/30 bg-cyan-500/10 shadow-[0_0_15px_rgba(6,182,212,0.2)]';
-                  
+
                   if (type === 'hackathon') { colorText = 'text-purple-400'; colorBg = 'bg-purple-400'; borderClass = 'border-purple-500/30 bg-purple-500/10 shadow-[0_0_15px_rgba(168,85,247,0.2)]'; }
                   if (type === 'seminar') { colorText = 'text-blue-400'; colorBg = 'bg-blue-400'; borderClass = 'border-blue-500/30 bg-blue-500/10 shadow-[0_0_15px_rgba(59,130,246,0.2)]'; }
                   if (type === 'workshop') { colorText = 'text-emerald-400'; colorBg = 'bg-emerald-400'; borderClass = 'border-emerald-500/30 bg-emerald-500/10 shadow-[0_0_15px_rgba(16,185,129,0.2)]'; }
@@ -459,10 +406,10 @@ export default function Events() {
                       className={`group flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-mono tracking-widest uppercase border transition-all duration-300 ${
                         isActive
                           ? `${borderClass} ${colorText}`
-                          : 'bg-[#0a0a0c]/60 border-white/10 text-slate-400 hover:bg-white/5 hover:border-white/20 hover:text-white'
+                          : 'bg-black/40 border-white/10 text-slate-400 hover:bg-white/5 hover:border-white/20 hover:text-white'
                       }`}
                     >
-                      <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive ? colorBg + ' shadow-[0_0_8px_currentColor]' : 'bg-slate-600 group-hover:bg-slate-400'}`}></span>
+                      <span className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isActive ? colorBg + ' shadow-[0_0_8px_currentColor]' : 'bg-slate-600 group-hover:bg-slate-400'}`} />
                       {type}
                     </button>
                   );
@@ -470,113 +417,81 @@ export default function Events() {
               </div>
             </div>
 
-            {/* ── STICKY GLASSMORPHIC YEAR TIMELINE NAVIGATOR (Visible in Past Tab) ── */}
+            {/* ── STICKY YEAR NAVIGATOR (Past Tab Only) ── */}
             <AnimatePresence>
               {activeTab === 'past' && (
                 <motion.div
                   initial={{ opacity: 0, y: -15 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
-                  className="sticky top-20 z-40 mb-12 p-3 bg-[#030712]/90 backdrop-blur-xl border border-cyan-500/20 rounded-2xl shadow-[0_15px_35px_rgba(0,0,0,0.6)] flex flex-wrap items-center justify-between gap-4"
+                  className="sticky top-20 z-40 mb-14 p-3 bg-black/60 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl flex flex-wrap items-center gap-2 sm:gap-3"
                   id="past-events-start"
                 >
-                  {/* Year Segment Pills */}
-                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-                    <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest pl-2 pr-1 shrink-0 flex items-center gap-1.5">
-                      <History size={13} />
-                      Year Archive:
+                  <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest pl-3 pr-1 shrink-0 flex items-center gap-1.5">
+                    <History size={13} />
+                    Archive
+                  </span>
+
+                  <div className="h-4 w-[1px] bg-white/10 shrink-0" />
+
+                  {/* All pill */}
+                  <button
+                    onClick={() => scrollToYearSection('All')}
+                    className={`relative px-4 py-2 rounded-full text-[11px] font-bold tracking-widest uppercase transition-all shrink-0 flex items-center gap-1.5 ${
+                      selectedYear === 'All' ? 'text-black' : 'text-slate-400 hover:text-white hover:bg-white/10'
+                    }`}
+                  >
+                    {selectedYear === 'All' && (
+                      <motion.div
+                        layoutId="activeYearPill"
+                        className="absolute inset-0 bg-cyan-500 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.35)]"
+                        transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                      />
+                    )}
+                    <span className="relative z-10">All</span>
+                    <span className={`relative z-10 px-1.5 py-0.5 rounded text-[9px] font-mono ${selectedYear === 'All' ? 'bg-black/20 text-black' : 'bg-white/5 text-slate-500'}`}>
+                      {counts.past}
                     </span>
+                  </button>
 
-                    {/* All Years Pill */}
-                    <button
-                      onClick={() => scrollToYearSection('All')}
-                      className={`relative px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all shrink-0 flex items-center gap-1.5 ${
-                        selectedYear === 'All'
-                          ? 'text-cyan-300 font-extrabold'
-                          : 'text-slate-400 hover:text-white hover:bg-white/5'
-                      }`}
-                    >
-                      {selectedYear === 'All' && (
-                        <motion.div
-                          layoutId="activeYearPill"
-                          className="absolute inset-0 bg-cyan-500/20 border border-cyan-400/40 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.25)]"
-                          transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }}
-                        />
-                      )}
-                      <span className="relative z-10">ALL</span>
-                      <span className={`relative z-10 px-1.5 py-0.5 rounded text-[9px] ${selectedYear === 'All' ? 'bg-cyan-400/30 text-cyan-200' : 'bg-white/5 text-slate-500'}`}>
-                        {counts.past}
-                      </span>
-                    </button>
+                  {/* Year pills */}
+                  {availableYears.map((year) => {
+                    const isSelected = selectedYear === year;
+                    const isScrolledActive = activeScrollYear === year && selectedYear === 'All';
+                    const isHighlighted = isSelected || isScrolledActive;
 
-                    {/* Individual Year Pills */}
-                    {availableYears.map((year) => {
-                      const isSelected = selectedYear === year;
-                      const isScrolledActive = activeScrollYear === year && selectedYear === 'All';
-
-                      return (
-                        <button
-                          key={year}
-                          onClick={() => scrollToYearSection(year)}
-                          className={`relative px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all shrink-0 flex items-center gap-1.5 ${
-                            isSelected || isScrolledActive
-                              ? 'text-cyan-300 font-extrabold'
-                              : 'text-slate-400 hover:text-white hover:bg-white/5'
-                          }`}
-                        >
-                          {(isSelected || isScrolledActive) && (
-                            <motion.div
-                              layoutId="activeYearPill"
-                              className="absolute inset-0 bg-cyan-500/20 border border-cyan-400/40 rounded-xl shadow-[0_0_15px_rgba(6,182,212,0.25)]"
-                              transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }}
-                            />
-                          )}
-                          <span className="relative z-10">{year}</span>
-                          <span className={`relative z-10 px-1.5 py-0.5 rounded text-[9px] ${isSelected || isScrolledActive ? 'bg-cyan-400/30 text-cyan-200' : 'bg-white/5 text-slate-500'}`}>
-                            {yearCounts[year] || 0}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* View Mode Toggle Button */}
-                  <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 shrink-0">
-                    <button
-                      onClick={() => setViewMode('timeline')}
-                      title="Timeline Segregated View"
-                      className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
-                        viewMode === 'timeline'
-                          ? 'bg-cyan-500 text-black shadow-[0_0_15px_rgba(6,182,212,0.4)] font-extrabold'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Layers size={13} />
-                      <span className="hidden sm:inline">Timeline</span>
-                    </button>
-                    <button
-                      onClick={() => setViewMode('grid')}
-                      title="Unified Grid View"
-                      className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
-                        viewMode === 'grid'
-                          ? 'bg-cyan-500 text-black shadow-[0_0_15px_rgba(6,182,212,0.4)] font-extrabold'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Grid size={13} />
-                      <span className="hidden sm:inline">Grid</span>
-                    </button>
-                  </div>
+                    return (
+                      <button
+                        key={year}
+                        onClick={() => scrollToYearSection(year)}
+                        className={`relative px-4 py-2 rounded-full text-[11px] font-bold tracking-widest uppercase transition-all shrink-0 flex items-center gap-1.5 ${
+                          isHighlighted ? 'text-black' : 'text-slate-400 hover:text-white hover:bg-white/10'
+                        }`}
+                      >
+                        {isHighlighted && (
+                          <motion.div
+                            layoutId="activeYearPill"
+                            className="absolute inset-0 bg-cyan-500 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.35)]"
+                            transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                          />
+                        )}
+                        <span className="relative z-10">{year}</span>
+                        <span className={`relative z-10 px-1.5 py-0.5 rounded text-[9px] font-mono ${isHighlighted ? 'bg-black/20 text-black' : 'bg-white/5 text-slate-500'}`}>
+                          {yearCounts[year] || 0}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </motion.div>
               )}
             </AnimatePresence>
 
             {/* ── EVENTS CONTENT AREA ── */}
-            {activeTab === 'past' && viewMode === 'timeline' ? (
-              /* ────── TIMELINE VIEW (YEAR SEGREGATED WITH SCROLL LASER) ────── */
+            {activeTab === 'past' ? (
+              /* ─── PAST EVENTS: TIMELINE VIEW ─── */
               <div ref={timelineContainerRef} className="relative pl-8 sm:pl-14 md:pl-20 space-y-24">
 
-                {/* Vertical Laser Spine Line */}
+                {/* Vertical Laser Spine */}
                 <div className="absolute left-3 sm:left-5 md:left-7 top-0 bottom-0 w-[3px] bg-white/[0.06] z-0 rounded-full">
                   <motion.div
                     style={{ scaleY: laserScaleY, transformOrigin: 'top center' }}
@@ -585,7 +500,7 @@ export default function Events() {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1 }}
                   >
-                    <div className="w-full h-full bg-gradient-to-b from-cyan-400 via-purple-500 to-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.6),0_0_5px_rgba(139,92,246,0.4)] rounded-full" />
+                    <div className="w-full h-full bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.6),0_0_4px_rgba(6,182,212,0.9)] rounded-full" />
                   </motion.div>
                 </div>
 
@@ -600,7 +515,7 @@ export default function Events() {
                       viewport={{ once: true, margin: "-80px" }}
                       transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      {/* Year Section Header */}
+                      {/* Year Header */}
                       <motion.div
                         className="flex items-center gap-4 mb-10 relative z-10"
                         initial={{ opacity: 0, x: -30 }}
@@ -608,39 +523,31 @@ export default function Events() {
                         viewport={{ once: true, margin: "-60px" }}
                         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        {/* Glowing Interactive Year Node Marker */}
+                        {/* Timeline Node */}
                         <div
                           onClick={() => scrollToYearSection(group.year)}
                           className="absolute -left-8 sm:-left-9 md:-left-13 top-1/2 -translate-y-1/2 -translate-x-1/2 cursor-pointer group/node"
                         >
-                          {/* Outer Pulse Ring */}
-                          <div className="absolute inset-0 w-10 h-10 -m-2 rounded-full bg-cyan-400/10 animate-ping opacity-50 group-hover/node:opacity-80" />
-                          {/* Main Node */}
-                          <div className="relative w-7 h-7 rounded-full bg-[#030712] border-2 border-cyan-400 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.7)] group-hover/node:border-purple-400 group-hover/node:shadow-[0_0_25px_rgba(139,92,246,0.6)] transition-all duration-300">
-                            <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 group-hover/node:bg-purple-400 transition-colors duration-300 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
+                          <div className="absolute inset-0 w-10 h-10 -m-1.5 rounded-full bg-cyan-500/15 animate-ping opacity-40" />
+                          <div className="relative w-7 h-7 rounded-full bg-[#030712] border-2 border-cyan-500 flex items-center justify-center shadow-[0_0_18px_rgba(6,182,212,0.5)] group-hover/node:shadow-[0_0_25px_rgba(6,182,212,0.8)] transition-all duration-300">
+                            <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(6,182,212,0.9)]" />
                           </div>
                         </div>
 
-                        {/* Year Title + Count Badge */}
+                        {/* Year Title */}
                         <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
-                          <h2 className="text-4xl sm:text-6xl font-black font-mono tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-purple-400 drop-shadow-[0_0_30px_rgba(6,182,212,0.35)] select-none">
+                          <h2 className="text-4xl sm:text-6xl font-black font-mono tracking-tight text-white select-none">
                             {group.year}
                           </h2>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-mono text-cyan-400/90 uppercase font-bold tracking-[0.15em] bg-cyan-500/10 border border-cyan-500/25 px-3.5 py-1.5 rounded-full">
-                              {group.events.length} {group.events.length === 1 ? 'Event' : 'Events'}
-                            </span>
-                            <span className="hidden sm:inline-block text-[9px] font-mono text-slate-500 uppercase tracking-widest">
-                              Conducted
-                            </span>
-                          </div>
+                          <span className="text-[10px] font-mono text-cyan-400 uppercase font-bold tracking-[0.15em] bg-cyan-500/10 border border-cyan-500/20 px-3.5 py-1.5 rounded-full">
+                            {group.events.length} {group.events.length === 1 ? 'Event' : 'Events'} Conducted
+                          </span>
                         </div>
 
-                        {/* Gradient divider line */}
-                        <div className="flex-grow h-[1px] bg-gradient-to-r from-cyan-500/40 via-purple-500/20 to-transparent ml-2" />
+                        <div className="flex-grow h-[1px] bg-white/[0.06] ml-2" />
                       </motion.div>
 
-                      {/* Year Events Grid with Staggered Reveal */}
+                      {/* Year Events Grid */}
                       <motion.div
                         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
                         style={{ perspective: '1200px' }}
@@ -662,27 +569,26 @@ export default function Events() {
                         ))}
                       </motion.div>
 
-                      {/* Subtle Year Section Separator */}
+                      {/* Section Separator */}
                       {groupIdx < groupedPastEvents.length - 1 && (
                         <div className="mt-16 flex items-center justify-center">
-                          <div className="w-1/4 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/15 to-transparent" />
+                          <div className="w-1/4 h-[1px] bg-white/[0.06]" />
                         </div>
                       )}
                     </motion.section>
                   ))
                 ) : (
-                  /* Empty state for filtered timeline */
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="py-20 text-center flex flex-col items-center justify-center border border-white/5 rounded-[2.5rem] bg-white/[0.02]"
+                    className="py-20 text-center flex flex-col items-center justify-center border border-white/5 rounded-[2rem] bg-white/[0.02]"
                   >
                     <div className="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5">
                       <Search size={24} />
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">No matching events found</h3>
                     <p className="text-slate-400 text-xs max-w-sm">
-                      Try clearing your search term or adjusting filters.
+                      Try clearing your search or adjusting filters.
                     </p>
                     <button
                       onClick={() => { setActiveType('All'); setSelectedYear('All'); setSearchQuery(''); }}
@@ -692,16 +598,12 @@ export default function Events() {
                     </button>
                   </motion.div>
                 )}
-
               </div>
             ) : (
-              /* ────── UNIFIED GRID VIEW (UPCOMING, ONGOING OR GRID PAST) ────── */
+              /* ─── UPCOMING / ONGOING: STANDARD GRID ─── */
               <div className="w-full">
                 {filteredEvents.length > 0 ? (
-                  <motion.div
-                    layout
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                  >
+                  <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" style={{ perspective: '1200px' }}>
                     <AnimatePresence mode="popLayout">
                       {filteredEvents.map((event, index) => (
                         <EventHologramCard
@@ -714,11 +616,10 @@ export default function Events() {
                     </AnimatePresence>
                   </motion.div>
                 ) : (
-                  /* Empty State */
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="py-24 text-center flex flex-col items-center justify-center border border-white/5 rounded-[3rem] bg-white/[0.02]"
+                    className="py-24 text-center flex flex-col items-center justify-center border border-white/5 rounded-[2rem] bg-white/[0.02]"
                   >
                     <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6">
                       <Calendar size={24} />
@@ -728,10 +629,10 @@ export default function Events() {
                       We couldn't find any {activeType !== 'All' ? activeType : ''} events in this section.
                     </p>
                     <button
-                      onClick={() => { setActiveType('All'); setSelectedYear('All'); setSearchQuery(''); setActiveTab('past'); }}
+                      onClick={() => { setActiveType('All'); setSearchQuery(''); setActiveTab('past'); }}
                       className="mt-8 px-6 py-2.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold uppercase tracking-widest text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
                     >
-                      Clear Filters
+                      View Past Events
                     </button>
                   </motion.div>
                 )}
@@ -742,7 +643,7 @@ export default function Events() {
 
           <Footer />
 
-          {/* Event Detail Modal */}
+          {/* ── Event Detail Modal ── */}
           <AnimatePresence>
             {selectedEvent && (
               <motion.div
@@ -758,7 +659,7 @@ export default function Events() {
                   animate={{ scale: 1, opacity: 1, y: 0 }}
                   exit={{ scale: 0.95, opacity: 0, y: 20 }}
                   transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                  className="relative w-full max-w-4xl bg-[#030712] border border-cyan-500/30 rounded-[2rem] overflow-hidden shadow-[0_0_80px_rgba(6,182,212,0.2)] flex flex-col max-h-[90vh] z-10"
+                  className="relative w-full max-w-4xl bg-[#030712] border border-cyan-500/20 rounded-[2rem] overflow-hidden shadow-[0_0_60px_rgba(6,182,212,0.15)] flex flex-col max-h-[90vh] z-10"
                 >
                   <button
                     onClick={closeEvent}
@@ -768,7 +669,7 @@ export default function Events() {
                   </button>
 
                   <div className="overflow-y-auto flex-1 flex flex-col md:flex-row">
-                    {/* Left: Imagery */}
+                    {/* Left: Images */}
                     <div className="w-full md:w-1/2 flex flex-col bg-[#050b14]">
                       <div className="relative h-64 md:h-80 w-full shrink-0">
                         <img
@@ -776,18 +677,14 @@ export default function Events() {
                           alt={selectedEvent.title}
                           className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#030712] md:from-[#050b14] via-transparent to-transparent"></div>
-                        <div className="absolute bottom-4 left-6 flex items-center gap-2">
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#030712] md:from-[#050b14] via-transparent to-transparent" />
+                        <div className="absolute bottom-4 left-6">
                           <span className={`px-2.5 py-1 rounded border text-[9px] font-mono font-bold tracking-widest uppercase backdrop-blur-md ${TYPE_COLORS[selectedEvent.type] || TYPE_COLORS.other}`}>
                             {selectedEvent.type}
-                          </span>
-                          <span className="bg-cyan-500/20 border border-cyan-400/30 backdrop-blur-md text-cyan-300 px-2.5 py-1 rounded text-[9px] font-mono font-bold">
-                            {selectedEvent.year}
                           </span>
                         </div>
                       </div>
 
-                      {/* Image Gallery Thumbnails */}
                       {selectedEvent.images && selectedEvent.images.length > 1 && (
                         <div className="p-6 grid grid-cols-3 sm:grid-cols-4 gap-2">
                           {selectedEvent.images.map((img, i) => (
