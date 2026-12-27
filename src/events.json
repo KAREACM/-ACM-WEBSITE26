@@ -745,168 +745,29 @@
     "maxCapacity": 0
   },
   {
-    "title": "Open Source Contributions: A Beginner's Guide",
-    "date": "MAR 20",
-    "type": "seminar",
-    "price": "FREE",
-    "desc": "A free introductory session on how to get started with open source contributions. Learn about Git workflows, finding good first issues, and making impactful contributions to real-world projects. Open to all students — no registration fee required!",
-    "tags": [
-      "#open-source",
-      "#git",
-      "#beginners",
-      "#workshop"
-    ],
-    "startDate": "2026-03-20",
-    "endDate": "2026-03-20",
-    "year": 2026,
-    "venue": "TIFAC Core Cyber Security Lab, KARE",
-    "images": [
-      "/assets/images/events/open_source_contributions_a_beginners_guide_1.jpg"
-    ],
-    "mode": "offline",
-    "maxCapacity": 80
-  },
-  {
-    "title": "Pair Programming Showdown 2026",
-    "date": "MAR 28",
-    "type": "other",
-    "price": "Rs 200",
-    "desc": "An exciting pair programming competition where teams of 2 collaborate to solve challenging algorithmic problems under a time limit. Test your coordination and coding skills with your partner. Cash prizes for the top 3 teams!",
-    "tags": [
-      "#pair-programming",
-      "#coding",
-      "#competition",
-      "#algorithms"
-    ],
-    "startDate": "2026-03-28",
-    "endDate": "2026-03-28",
-    "year": 2026,
-    "venue": "Computer Lab 1, Block A, KARE",
-    "images": [
-      "/assets/images/events/pair_programming_showdown_2026_1.jpg"
-    ],
-    "mode": "offline",
-    "maxCapacity": 50
-  },
-  {
-    "title": "UI/UX Design Sprint Challenge",
-    "date": "APR 5",
-    "type": "hackathon",
-    "price": "Rs 300",
-    "desc": "A high-energy design sprint where teams of 3 ideate, prototype, and present stunning UI/UX solutions for given problem statements. Judges from the industry will evaluate designs on creativity, usability, and innovation.",
-    "tags": [
-      "#ui-ux",
-      "#design",
-      "#sprint",
-      "#competition",
-      "#figma"
-    ],
-    "startDate": "2026-04-05",
-    "endDate": "2026-04-05",
-    "year": 2026,
-    "venue": "Seminar Hall, CSE Dept, KARE",
-    "images": [
-      "/assets/images/events/ui_ux_design_sprint_challenge_1.jpg"
-    ],
-    "mode": "offline",
-    "maxCapacity": 40
-  },
-  {
-    "title": "CodeCraft 2026: Full-Stack Development Challenge",
-    "date": "APR 12",
-    "type": "hackathon",
-    "price": "Rs 400",
-    "desc": "A 12-hour full-stack development challenge where teams of 4 build a complete web application from scratch. Problem statements will be revealed on the spot. Prizes worth ₹15,000 and internship opportunities for winners!",
-    "tags": [
-      "#full-stack",
-      "#web-development",
-      "#hackathon",
-      "#competition",
-      "#coding"
-    ],
-    "startDate": "2026-04-12",
-    "endDate": "2026-04-12",
-    "year": 2026,
-    "venue": "Main Auditorium, KARE",
-    "images": [
-      "/assets/images/events/codecraft_2026_full_stack_development_challenge_1.jpg"
-    ],
-    "mode": "offline",
-    "maxCapacity": 60
-  },
-  {
-    "title": "HackNova 2026: AI & Innovation Hackathon",
-    "date": "APR 25",
-    "type": "hackathon",
-    "price": "Rs 500",
-    "desc": "A 24-hour national-level hackathon where teams of 5 tackle real-world challenges using AI, Machine Learning, and emerging technologies. Mentoring sessions with industry experts included. Total prize pool of ₹50,000!",
-    "tags": [
-      "#hackathon",
-      "#AI",
-      "#machine-learning",
-      "#innovation",
-      "#national"
-    ],
-    "startDate": "2026-04-25",
-    "endDate": "2026-04-26",
-    "year": 2026,
-    "venue": "TIFAC CORE (CCF LAB), Kalasalingam Academy of Research and Education",
-    "images": [
-      "/assets/images/events/hacknova_2026_ai_and_innovation_hackathon_1.jpg"
-    ],
-    "mode": "offline",
-    "maxCapacity": 100
-  },
-  {
   "title": "DISFRUTAR 2K26",
   "date": "AUG 15",
   "type": "hackathon",
   "price": "Rs 350",
-  "desc": "A comprehensive AI event featuring two online bootcamps on Introduction to Agentic AI (August 15) and Advanced Agentic AI (August 28), followed by a 32-hour hackathon on September 4–5, 2026.  Top performers receive internship opportunities and participants can earn 2 Experiential Elective (EE) Credits.",
+  "desc": "A comprehensive Generative AI event featuring two online bootcamps and a 32-hour hackathon. The bootcamps cover Introduction to Agentic AI (August 15, 2026) and Advanced Agentic AI (August 28, 2026), followed by a 32-hour hackathon on September 4–5, 2026. The event offers a total cash prize pool of ₹15,000, with ₹7,000 for first place, ₹5,000 for second place, and ₹3,000 for third place. Teams of 3–4 members can participate. Top performers receive internship opportunities and participants can earn 2 Experiential Elective (EE) credits. The Day 1 morning session on Introduction to Generative AI and Agentic AI was attended by around 150 students and featured Amula Rohith, Associate Data Engineer at GE Appliances, a Haier Company.",
   "tags": [
-    "#DISFRUTAR",
-    "#Generative AI",
-    "#Agentic AI",
-    "#Bootcamp",
+    "#DISFRUTAR2K26",
+    "#GenerativeAI",
+    "#AgenticAI",
+    "#AIBootcamp",
     "#Hackathon",
+    "#ArtificialIntelligence",
     "#Innovation",
     "#Internship",
-    "#Competition"
+    "#ACM",
+    "#KAREACM"
   ],
   "startDate": "2026-08-15",
   "endDate": "2026-09-05",
   "year": 2026,
-  "venue": "Online (Bootcamps) & Kalasalingam Academy of Research and Education (Hackathon)",
-  "images": [
-    "/assets/images/events/disfrutar_2k26_3.jpg","/assets/images/events/disfrutar_2k26_4.jpg","/assets/images/events/disfrutar_2k26_5.jpg","/assets/images/events/disfrutar_2k26_6.jpg","/assets/images/events/disfrutar_2k26_1.jpg","/assets/images/events/disfrutar_2k26_2.jpg"
-  ],
+  "venue": "Online Bootcamps & Kalasalingam Academy of Research and Education",
+  "images": [],
   "mode": "offline",
-  "maxCapacity": 0
-},
-{
-  "title": "Hack Odyssey 4.0",
-  "date": "SEP 25",
-  "type": "hackathon",
-  "price": "Rs 300",
-  "desc": "KARE's flagship 24-hour offline hackathon focused on developing technology-driven solutions for real-world problems aligned with six United Nations Sustainable Development Goals (SDGs): Zero Hunger, Good Health and Well-Being, Quality Education, Clean Water and Sanitation, Sustainable Cities and Communities, and Climate Action. Teams of 4–5 members compete for prizes worth up to ₹1 lakh. Sponsored by CodeChef.",
-  "tags": [
-    "#Hackathon",
-    "#HackOdyssey",
-    "#SDGs",
-    "#Innovation",
-    "#Sustainable Development",
-    "#CodeChef",
-    "#Competition",
-    "#24HourHackathon"
-  ],
-  "startDate": "2026-09-25",
-  "endDate": "2026-09-26",
-  "year": 2026,
-  "venue": "Dr. K. S. Krishnan Auditorium, Kalasalingam Academy of Research and Education",
-  "images": [
-    "/assets/images/events/hack_odyssey_2026_1.jpeg","/assets/images/events/hack_odyssey_2026_2.jpg","/assets/images/events/hack_odyssey_2026_3.jpg","/assets/images/events/hack_odyssey_2026_4.jpg"
-  ],
-  "mode": "offline",
-  "maxCapacity": 100
+  "maxCapacity": null
 }
 ]
